@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --muted: #a3a3a3;
+  --muted-foreground: #737373;
+  --border: #262626;
+  --input: #1a1a1a;
+  --ring: #e60000;
+  --primary: #e60000;
+  --primary-foreground: #ffffff;
+  --secondary: #141414;
+  --secondary-foreground: #ffffff;
+  --accent: #1a0505;
+  --accent-foreground: #ff4d4d;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --card: #0f0f0f;
+  --card-foreground: #ffffff;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-plus-jakarta);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #e60000;
+  color: #ffffff;
+}
+
+/* Identidade Passa Pra Frente */
+.brush-slash {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, #e60000 35%, #ff1a1a 55%, transparent 100%);
+  opacity: 0.18;
+  filter: blur(0.5px);
+  transform: skewX(-18deg);
+}
+
+.brush-slash-strong {
+  opacity: 0.28;
+}
+
+@keyframes ppf-flow {
+  0%, 100% { opacity: 0.45; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+@keyframes ppf-step {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.ppf-flow-dot {
+  animation: ppf-flow 2.4s ease-in-out infinite;
+}
+
+.ppf-step-in {
+  animation: ppf-step 0.55s ease-out both;
+}
